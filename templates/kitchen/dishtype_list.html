@@ -22,17 +22,15 @@
     {% for type in dishtype_list %}
       <tr>
         <td>{{ type.id }}</td>
-        <td><a href="{{ type.get_absolute_url }}">{{ type.name }}</a></td>
+        <td><b>{{ type.name }}</b></td>
         <td>
-          <a href=#>
-<!--                     "{ url 'kitchen:dishtype-update' pk=manufacturer.id %}">-->
+          <a href= "{% url 'kitchen:dishtype-update' pk=type.id %}">
             Update
           </a>
         </td>
         <td>
           <a style="color: red"
-            href=#>
-<!--              "{ url 'kitchen:dishtype-delete' pk=manufacturer.id %}">-->
+            href="{% url 'kitchen:dishtype-delete' pk=type.id %}">
             Delete
           </a>
         </td>

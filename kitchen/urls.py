@@ -15,8 +15,8 @@ from kitchen.views import (
     CookDeleteView,
     DishTypeListView,
     DishTypeCreateView,
-    # ManufacturerUpdateView,
-    # ManufacturerDeleteView,
+    DishTypeUpdateView,
+    DishTypeDeleteView,
 )
 
 urlpatterns = [
@@ -31,16 +31,16 @@ urlpatterns = [
         DishTypeCreateView.as_view(),
         name="dishtype-create",
     ),
-    # path(
-    #     "manufacturers/<int:pk>/update/",
-    #     ManufacturerUpdateView.as_view(),
-    #     name="manufacturer-update",
-    # ),
-    # path(
-    #     "manufacturers/<int:pk>/delete/",
-    #     ManufacturerDeleteView.as_view(),
-    #     name="manufacturer-delete",
-    # ),
+    path(
+        "dishtype/<int:pk>/update/",
+        DishTypeUpdateView.as_view(),
+        name="dishtype-update",
+    ),
+    path(
+        "dishtype/<int:pk>/delete/",
+        DishTypeDeleteView.as_view(),
+        name="dishtype-delete",
+    ),
     # path("cars/", CarListView.as_view(), name="car-list"),
     # path("cars/<int:pk>/", CarDetailView.as_view(), name="car-detail"),
     # path("cars/create/", CarCreateView.as_view(), name="car-create"),

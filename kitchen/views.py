@@ -60,7 +60,7 @@ class CookUpdateView(LoginRequiredMixin, generic.UpdateView):
 class DishTypeListView(LoginRequiredMixin, generic.ListView):
     model = DishType
     context_object_name = "dishtype_list"
-    template_name = "taxi/manufacturer_list.html"
+    template_name = "kitchen/dishtype_list.html"
     paginate_by = 5
 
 
@@ -68,3 +68,14 @@ class DishTypeCreateView(LoginRequiredMixin, generic.CreateView):
     model = DishType
     fields = "__all__"
     success_url = reverse_lazy("kitchen:dishtype-list")
+
+class DishTypeDeleteView(LoginRequiredMixin, generic.DeleteView):
+    model = DishType
+    success_url = reverse_lazy("kitchen:dishtype-list")
+
+
+class DishTypeUpdateView(LoginRequiredMixin, generic.UpdateView):
+    model = DishType
+    fields = "__all__"
+    success_url = reverse_lazy("kitchen:dishtype-list")
+
