@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Ingredients List
+            <a href="{% url 'kitchen:ingredient-create' %}" class="btn btn-primary link-to-page">
+            Create
+            </a>
+<!--        <a href="{% url 'kitchen:dishtype-list' %}"-->
+<!--        class="btn btn-secondary link-to-page">-->
+<!--        Return-->
+<!--        </a>-->
+<!--        <a href="{ url 'kitchen:dishtype-create' %}" class="btn btn-primary link-to-page">-->
+<!--      Create-->
+<!--    </a>-->
+    </h1>
+
+    {% if ingredient_list %}
+    <table class="table">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>=
+        <th>Update</th>
+        <th>Delete</th>
+      </tr>
+    {% for ingredient in ingredient_list %}
+      <tr>
+        <td>{{ ingredient.id }}</td>
+        <td><b>{{ ingredient.name }}</b></td>
+        <td>
+          <a href= "{% url 'kitchen:ingredient-update' pk=ingredient.id %}">
+            Update
+          </a>
+        </td>
+        <td>
+          <a style="color: red"
+            href= "{% url 'kitchen:ingredient-delete' pk=ingredient.id %}">
+            Delete
+          </a>
+        </td>
+<!--        <td>{{ cook.first_name }}</td>-->
+<!--        <td>{{ cook.last_name }}</td>-->
+<!--        <td>{{ cook.year_of_experience }}</td>-->
+<!--        <td>{{ cook.dishes.count }}</td>-->
+      </tr>
+    {% endfor %}
+
+    </table>
+    {% else %}
+      <p>There are no ingredients in our kitchen today.</p>
+    {% endif %}
+{% endblock %}
